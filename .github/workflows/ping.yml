@@ -2,10 +2,9 @@ name: prime-keepalive
 # Keeps the Project Prime bot awake through Render's free-tier idle sleep.
 # Window: 07:00-23:00 IST (01:30-17:30 UTC), every 10 minutes. Sleeps overnight.
 on:
-  schedule:
-    - cron: "30,40,50 1 * * *"
-    - cron: "*/10 2-16 * * *"
-    - cron: "0,10,20,30 17 * * *"
+  # Scheduled pings retired 2026-12-11: GitHub fired this about once every 90
+  # minutes, so it never kept Render awake. cron-job.org pings /tick every 10
+  # minutes instead. Kept for manual runs.
   workflow_dispatch:
 jobs:
   ping:
